@@ -25,12 +25,17 @@
 
 ## Installazione
 
+**Con HACS (consigliato):**
+
+1. HACS → cerca **Homeray** (tipo Integrazione) → **Scarica**, poi riavvia Home Assistant.
+2. Impostazioni → Dispositivi e servizi → **Aggiungi integrazione** → **Homeray**.
+
 **Home Assistant 2026.11 o successivo (Marketplace):**
 
 1. Impostazioni → **Marketplace** → **Aggiungi dal collegamento** (in alto a destra) → `https://github.com/DarkBeccio/homeray-integration` → Aggiungi.
 2. Cerca **Homeray** (tipo Integrazione) → **Installa**. La configurazione si apre da sola; dopo gli aggiornamenti può servire un riavvio.
 
-**Versioni precedenti con HACS:**
+**Se Homeray non compare nella ricerca di HACS** (repository personalizzato):
 
 1. HACS → tre puntini (in alto a destra) → **Repository personalizzati** → `https://github.com/DarkBeccio/homeray-integration`, tipo **Integrazione**.
 2. Cerca **Homeray** in HACS, **Scarica**, poi riavvia Home Assistant.

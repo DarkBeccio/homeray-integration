@@ -2,7 +2,7 @@
 
 **The checks your dashboard cannot do on its own.** A small, free Home Assistant integration that works alongside the [Homeray cards](https://github.com/DarkBeccio/homeray-cards). It reads only Home Assistant's own data: it sends nothing to your devices and nothing to the internet.
 
-[![hacs](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
+[![hacs](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz)
 [![release](https://img.shields.io/github/v/release/DarkBeccio/homeray-integration)](https://github.com/DarkBeccio/homeray-integration/releases)
 [![license](https://img.shields.io/github/license/DarkBeccio/homeray-integration)](LICENSE)
 
@@ -29,12 +29,17 @@
 
 ## Installation
 
+**With HACS (recommended):**
+
+1. HACS → search for **Homeray** (type Integration) → **Download**, then restart Home Assistant.
+2. Settings → Devices & services → **Add integration** → **Homeray**.
+
 **Home Assistant 2026.11 or newer (Marketplace):**
 
 1. Settings → **Marketplace** → **Add from link** (top right) → `https://github.com/DarkBeccio/homeray-integration` → Add.
 2. Find **Homeray** (type Integration) → **Install**. The setup opens by itself; a restart may be asked after updates.
 
-**Older versions with HACS:**
+**If Homeray does not show up in the HACS search** (custom repository):
 
 1. HACS → three dots (top right) → **Custom repositories** → `https://github.com/DarkBeccio/homeray-integration`, type **Integration**.
 2. Search for **Homeray** in HACS, **Download**, then restart Home Assistant.
