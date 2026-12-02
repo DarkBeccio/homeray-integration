@@ -36,6 +36,13 @@ LOW_WORDS = ("low", "critical", "empty", "very_low")
 RECHARGEABLE_PLATFORMS = ("mobile_app",)
 
 
+def all_devices(reg: dr.DeviceRegistry):
+    """Every device entry. Iterating the registry gives entries on new Home Assistant versions
+    (mapping access is deprecated there) and IDs on older ones."""
+    for d in reg.devices:
+        yield d if isinstance(d, dr.DeviceEntry) else reg.devices[d]
+
+
 def _device_name(dev: dr.DeviceEntry) -> str:
     return dev.name_by_user or dev.name or dev.id
 
@@ -68,7 +75,7 @@ def _devices(hass: HomeAssistant):
     """Enabled, real devices with their enabled entities and current states."""
     dev_reg = dr.async_get(hass)
     ent_reg = er.async_get(hass)
-    for dev in dev_reg.devices.values():
+    for dev in all_devices(dev_reg):
         if dev.disabled_by or dev.entry_type == dr.DeviceEntryType.SERVICE:
             continue
         rows = []
@@ -186,7 +193,7 @@ def unavailable_devices(hass: HomeAssistant, opts: dict[str, Any], now: datetime
     label = opts[CONF_EXCLUDE_LABEL]
     ent_reg = er.async_get(hass)
     out = []
-    for dev in dr.async_get(hass).devices.values():
+    for dev in all_devices(dr.async_get(hass)):
         if dev.disabled_by or (label and label in dev.labels):
             continue
         un = alive = 0

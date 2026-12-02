@@ -19,6 +19,7 @@ from homeassistant.helpers import (
 )
 from homeassistant.util import slugify
 
+from .analysis import all_devices
 from .const import LABEL_HIDE, LABEL_TYPES
 
 # Integrations whose main device is the home router.
@@ -136,7 +137,7 @@ def discover(hass: HomeAssistant) -> dict[str, Any]:
 
     found: list[tuple[dr.DeviceEntry, str]] = []
     seen_macs: set[str] = set()
-    for dev in dev_reg.devices.values():
+    for dev in all_devices(dev_reg):
         if dev.disabled_by or LABEL_HIDE in dev.labels:
             continue
         labelled = any(lab in dev.labels for lab in LABEL_TYPES)
