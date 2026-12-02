@@ -1,4 +1,4 @@
-"""Two sensors, handy for notifications and automations."""
+"""Sensors for notifications and automations: open problems, silent devices, low batteries."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ async def async_setup_entry(
     hass: HomeAssistant, entry: HomerayConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
     coord = entry.runtime_data
-    async_add_entities([SilentSensor(coord), BatterySensor(coord)])
+    async_add_entities([ProblemsSensor(coord), SilentSensor(coord), BatterySensor(coord)])
 
 
 class _Base(CoordinatorEntity[HomerayCoordinator], SensorEntity):
@@ -76,4 +76,30 @@ class BatterySensor(_Base):
                 {"name": b["name"], "entity_id": b["entity_id"], "kind": b["kind"], "level": b["level"]}
                 for b in self.coordinator.data["batteries"][:ATTR_LIMIT]
             ]
+        }
+
+
+class ProblemsSensor(_Base):
+    """Everything that needs a look, without pending updates (they are not failures) and snoozed devices."""
+
+    _attr_icon = "mdi:home-alert-outline"
+    _attr_native_unit_of_measurement = None
+
+    def __init__(self, coord: HomerayCoordinator) -> None:
+        super().__init__(coord, "problems")
+
+    @property
+    def native_value(self) -> int:
+        return len(self.coordinator.data["_problems"])
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        probs = list(self.coordinator.data["_problems"].values())
+        count = {k: 0 for k in ("unavailable", "silent", "battery", "integration")}
+        for p in probs:
+            count[p["kind"]] += 1
+        return {
+            **count,
+            "snoozed": len(self.coordinator.data["snoozed"]),
+            "problems": [{"kind": p["kind"], "name": p["name"]} for p in probs[:ATTR_LIMIT]],
         }

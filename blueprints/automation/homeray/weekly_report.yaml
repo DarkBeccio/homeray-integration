@@ -1,0 +1,65 @@
+blueprint:
+  name: Homeray - weekly report
+  description: >-
+    Once a week, sends a phone notification with what happened in the home: outages,
+    silent devices, low batteries, stopped integrations, the device with most problems
+    and the longest outage. Needs the Homeray integration and the Home Assistant Companion app.
+  domain: automation
+  author: DarkBeccio
+  source_url: https://github.com/DarkBeccio/homeray-integration/blob/main/blueprints/automation/homeray/weekly_report.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    notify_device:
+      name: Phone
+      description: The phone that gets the report (Companion app).
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    weekday:
+      name: Day
+      default: sun
+      selector:
+        select:
+          options:
+            - label: Monday
+              value: mon
+            - label: Tuesday
+              value: tue
+            - label: Wednesday
+              value: wed
+            - label: Thursday
+              value: thu
+            - label: Friday
+              value: fri
+            - label: Saturday
+              value: sat
+            - label: Sunday
+              value: sun
+    at:
+      name: Time
+      default: "19:00:00"
+      selector:
+        time:
+
+mode: single
+
+triggers:
+  - trigger: time
+    at: !input at
+
+conditions:
+  - condition: time
+    weekday: !input weekday
+
+actions:
+  - action: homeray.report
+    data:
+      days: 7
+    response_variable: report
+  - domain: mobile_app
+    type: notify
+    device_id: !input notify_device
+    title: Homeray
+    message: "{{ report.message }}"

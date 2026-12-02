@@ -1,0 +1,68 @@
+blueprint:
+  name: Homeray - notify problems
+  description: >-
+    Sends a phone notification when Homeray finds a new problem: a device not responding,
+    a device gone silent, a low battery or a stopped integration. Optionally also when it is fixed.
+    Needs the Homeray integration and the Home Assistant Companion app.
+  domain: automation
+  author: DarkBeccio
+  source_url: https://github.com/DarkBeccio/homeray-integration/blob/main/blueprints/automation/homeray/problem_notification.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    notify_device:
+      name: Phone
+      description: The phone that gets the notifications (Companion app).
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    kinds:
+      name: Problems to notify
+      default: [unavailable, silent, battery, integration]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Device not responding
+              value: unavailable
+            - label: Device gone silent
+              value: silent
+            - label: Low battery
+              value: battery
+            - label: Stopped integration
+              value: integration
+    notify_resolved:
+      name: Also when fixed
+      description: Another notification when the problem ends, with how long it lasted.
+      default: false
+      selector:
+        boolean:
+
+mode: queued
+max: 20
+
+variables:
+  kinds: !input kinds
+  notify_resolved: !input notify_resolved
+
+triggers:
+  - trigger: event
+    event_type: homeray_problem
+    id: problem
+  - trigger: event
+    event_type: homeray_resolved
+    id: resolved
+
+conditions:
+  - condition: template
+    value_template: "{{ trigger.event.data.kind in kinds }}"
+  - condition: template
+    value_template: "{{ trigger.id == 'problem' or notify_resolved }}"
+
+actions:
+  - domain: mobile_app
+    type: notify
+    device_id: !input notify_device
+    title: "{{ trigger.event.data.title }}"
+    message: "{{ trigger.event.data.message }}"

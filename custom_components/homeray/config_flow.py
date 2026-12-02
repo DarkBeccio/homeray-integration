@@ -14,6 +14,7 @@ from .const import (
     CONF_BATTERY,
     CONF_EXCLUDE_LABEL,
     CONF_IGNORE_RECHARGEABLE,
+    CONF_LEARN,
     CONF_SILENT_HOURS,
     CONF_SILENT_SCOPE,
     DEFAULTS,
@@ -49,6 +50,7 @@ class HomerayOptionsFlow(OptionsFlow):
                 vol.Required(CONF_SILENT_HOURS, default=cur[CONF_SILENT_HOURS]): selector.NumberSelector(
                     selector.NumberSelectorConfig(min=1, max=720, step=1, unit_of_measurement="h", mode=selector.NumberSelectorMode.BOX)
                 ),
+                vol.Required(CONF_LEARN, default=cur[CONF_LEARN]): selector.BooleanSelector(),
                 vol.Required(CONF_SILENT_SCOPE, default=cur[CONF_SILENT_SCOPE]): selector.SelectSelector(
                     selector.SelectSelectorConfig(options=[SCOPE_BATTERY, SCOPE_ALL], translation_key="silent_scope")
                 ),
