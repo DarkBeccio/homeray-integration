@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 - 2026-12-XX
+## 1.1.0 - 2026-12-03
 
 - Learned rhythm: from the last 7 days of history, each device gets its own silence threshold (1.5 × its longest quiet spell, from 2 hours to 7 days). New option, on by default; devices without enough history keep the fixed hours.
 - Snooze: `homeray/snooze` and `homeray/unsnooze` hide a device for some hours or until it is fine again. Used by the Homeray issues card 1.3.0.
